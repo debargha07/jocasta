@@ -1,0 +1,22 @@
+# Dependencies & build output
+node_modules/
+dist/
+.vercel/
+*.tsbuildinfo
+
+# Local environment overrides
+.env
+.env.local
+.env.*.local
+
+# Python environment & model weights (do not commit large binaries)
+backend/.venv/
+backend/model/
+backend/*.zip
+*.safetensors
+*.bin
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+

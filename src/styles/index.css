@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #000000;
+  --ink-soft: #080808;
+  --midnight: #000336;
+  --navy: #080838;
+  --indigo: #181858;
+  --cobalt: #313F7E;
+  --periwinkle: #737FAF;
+  --mist: #B0BCE4;
+  --lavender: #D8D8F8;
+  --white: #FFFFFF;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--ink);
+  color: var(--lavender);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--ink);
+  color: var(--lavender);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Subtle engraving/film-grain overlay at ~3% opacity */
+.grain-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  opacity: 0.03;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(216, 216, 248, 0.35) 0px,
+      rgba(216, 216, 248, 0.35) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(176, 188, 228, 0.25) 0px,
+      rgba(176, 188, 228, 0.25) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+}
+
+/* Engraved hatched panel texture echoing copperplate/woodcut linework */
+.engraved-surface {
+  background-color: var(--navy);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(176, 188, 228, 0.025) 0px,
+    rgba(176, 188, 228, 0.025) 1px,
+    transparent 1px,
+    transparent 7px
+  );
+}
+
+.engraved-surface-deep {
+  background-color: var(--midnight);
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgba(176, 188, 228, 0.03) 0px,
+    rgba(176, 188, 228, 0.03) 1px,
+    transparent 1px,
+    transparent 6px
+  );
+}
+
+.engraved-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(49, 63, 126, 0.7) 25%,
+    rgba(176, 188, 228, 0.45) 50%,
+    rgba(49, 63, 126, 0.7) 75%,
+    transparent 100%
+  );
+}
+
+/* Accessible visible keyboard focus ring in --mist */
+:focus-visible {
+  outline: 2px solid var(--mist);
+  outline-offset: 3px;
+}
+
+/* Custom thin scrollbar matching the palette */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--ink);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--indigo);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cobalt);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-float,
+  .motion-spin,
+  .motion-spin-reverse {
+    animation: none !important;
+  }
+}
+
