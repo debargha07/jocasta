@@ -50,6 +50,16 @@ VITE_API_URL=http://127.0.0.1:8000
 
 ## Exposing Your Local PC Backend to Vercel (Cloudflare Tunnel)
 
+Run the one-click demo launcher from `e:\jocasta`:
+
+```powershell
+.\start-demo.ps1
+```
+
+*(Or double-click `start-demo.bat`.)* It starts the FastAPI v3 backend on `127.0.0.1:8000`, opens a Cloudflare Tunnel, copies your live `https://jocasta-hazel.vercel.app/?api=https://...trycloudflare.com` share link to your clipboard, and opens it in your browser. Press `Ctrl+C` when done to stop both processes cleanly.
+
+To run the tunnel manually instead:
+
 1. Keep the local FastAPI backend running on `127.0.0.1:8000`.
 2. Start a free HTTPS tunnel:
    ```powershell
