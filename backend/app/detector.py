@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any
 
 import torch
+from huggingface_hub import snapshot_download
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
 from .extractor import ApiException
@@ -55,7 +56,12 @@ class TextDetector:
 
         threshold_path = self.model_dir / "threshold.json"
         if not threshold_path.exists():
-            raise RuntimeError(f"Missing threshold.json in {self.model_dir}")
+            hf_repo = os.getenv("HF_MODEL_REPO", "").strip()
+            if hf_repo:
+                self.model_dir.mkdir(parents=True, exist_ok=True)
+                snapshot_download(repo_id=hf_repo, local_dir=str(self.model_dir))
+            if not threshold_path.exists():
+                raise RuntimeError(f"Missing threshold.json in {self.model_dir}")
 
         threshold_cfg = json.loads(threshold_path.read_text(encoding="utf-8"))
         self.threshold = float(threshold_cfg["margin_threshold"])
