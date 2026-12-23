@@ -22,7 +22,10 @@ async def lifespan(_app: FastAPI):
 
 app = FastAPI(title="Jocasta API", version="0.2.0", lifespan=lifespan)
 
-raw_origins = os.getenv("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173")
+raw_origins = os.getenv(
+    "CORS_ORIGINS",
+    "http://localhost:5173,http://127.0.0.1:5173,https://jocasta-hazel.vercel.app",
+)
 allowed_origins = [origin.strip() for origin in raw_origins.split(",") if origin.strip()]
 origin_regex = os.getenv("CORS_ORIGIN_REGEX", r"https://.*\.vercel\.app")
 
