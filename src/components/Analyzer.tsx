@@ -2,6 +2,7 @@ import { useMemo, useRef, useState } from 'react';
 import {
   analyze,
   AnalysisApiError,
+  isMockModeActive,
   type AnalysisResult,
   type ApiError,
 } from '../lib/api';
@@ -56,7 +57,7 @@ export function Analyzer() {
   const wordCount = useMemo(() => countWords(text), [text]);
   const canSubmitPaste = wordCount >= MIN_WORDS;
   const canSubmitUpload = file !== null;
-  const isMockEnabled = (import.meta.env.VITE_USE_MOCK ?? 'true') !== 'false';
+  const isMockEnabled = isMockModeActive();
 
   const handleMockChange = (mode: MockScenarioOverride) => {
     setMockMode(mode);

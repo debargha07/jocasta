@@ -43,10 +43,19 @@ Updating `APP_NAME` updates the navigation bar, footer, document titles, copy/JS
 
 ```env
 VITE_USE_MOCK=false
-VITE_API_URL=http://localhost:8000
+VITE_API_URL=http://127.0.0.1:8000
 ```
 
 3. Restart `npm run dev` so Vite picks up the environment variables.
+
+## Exposing Your Local PC Backend to Vercel (Cloudflare Tunnel)
+
+1. Keep the local FastAPI backend running on `127.0.0.1:8000`.
+2. Start a free HTTPS tunnel:
+   ```powershell
+   cloudflared tunnel --url http://127.0.0.1:8000
+   ```
+3. Either set `VITE_USE_MOCK=false` and `VITE_API_URL=https://<tunnel-subdomain>.trycloudflare.com` in Vercel Environment Variables, **or** open your Vercel URL directly with `?api=https://<tunnel-subdomain>.trycloudflare.com` (session-only override, no redeploy needed).
 
 ## Testing All Mock States
 

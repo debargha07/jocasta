@@ -37,11 +37,45 @@ export class AnalysisApiError extends Error implements ApiError {
   }
 }
 
-const USE_MOCK = (import.meta.env.VITE_USE_MOCK ?? 'true') !== 'false';
-const API_URL = (import.meta.env.VITE_API_URL ?? '').replace(/\/$/, '');
+const ENV_USE_MOCK = (import.meta.env.VITE_USE_MOCK ?? 'true') !== 'false';
+const ENV_API_URL = (import.meta.env.VITE_API_URL ?? '').replace(/\/$/, '');
+
+let sessionApiOverride: string | null = null;
+
+function resolveApiConfig(): { useMock: boolean; apiUrl: string } {
+  if (typeof window !== 'undefined' && sessionApiOverride === null) {
+    const param = new URLSearchParams(window.location.search).get('api')?.trim();
+    if (param) {
+      try {
+        const parsed = new URL(param);
+        const isSafe =
+          parsed.protocol === 'https:' ||
+          (parsed.protocol === 'http:' &&
+            (parsed.hostname === 'localhost' || parsed.hostname === '127.0.0.1'));
+        if (isSafe) {
+          sessionApiOverride = parsed.origin;
+        }
+      } catch {
+        sessionApiOverride = '';
+      }
+    } else {
+      sessionApiOverride = '';
+    }
+  }
+
+  if (sessionApiOverride) {
+    return { useMock: false, apiUrl: sessionApiOverride };
+  }
+  return { useMock: ENV_USE_MOCK, apiUrl: ENV_API_URL };
+}
+
+export function isMockModeActive(): boolean {
+  return resolveApiConfig().useMock;
+}
 
 export async function analyze(input: { text?: string; file?: File }): Promise<AnalysisResult> {
-  if (USE_MOCK) {
+  const { useMock, apiUrl } = resolveApiConfig();
+  if (useMock) {
     return getMockAnalysis(input);
   }
 
@@ -54,7 +88,7 @@ export async function analyze(input: { text?: string; file?: File }): Promise<An
 
   let response: Response;
   try {
-    response = await fetch(`${API_URL}/api/analyze`, {
+    response = await fetch(`${apiUrl}/api/analyze`, {
       method: 'POST',
       body: formData,
     });
@@ -80,4 +114,3 @@ export async function analyze(input: { text?: string; file?: File }): Promise<An
 
   return (await response.json()) as AnalysisResult;
 }
-
